@@ -1,0 +1,66 @@
+{% extends 'apps/base.html' %}
+
+{% block title %}{{ app.name }} - Details{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-12">
+    
+    <!-- Header Block Meta -->
+    <div class="border-b border-slate-200 pb-6 mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <span class="text-xs font-semibold tracking-wider text-indigo-600 uppercase bg-indigo-50 px-2.5 py-1 rounded-sm">
+                {{ app.category.name }}
+            </span>
+            <h1 class="text-3xl font-extrabold text-slate-900 mt-2">{{ app.name }}</h1>
+            <p class="text-slate-500 mt-1 text-sm">Managed by <span class="font-medium text-slate-700">{{ app.vendor_name }}</span></p>
+        </div>
+        <div class="bg-slate-900 text-white px-5 py-3 rounded-xl text-center sm:text-right min-w-44">
+            <p class="text-xs text-slate-400 uppercase tracking-widest">Pricing Structure</p>
+            <p class="text-2xl font-black mt-0.5">{{ app.price_kes }} KES<span class="text-xs font-normal text-slate-400">/mo</span></p>
+        </div>
+    </div>
+
+    <!-- Context Media Screenshots Gallery Row Container -->
+    {% if app.screenshots.all %}
+    <div class="mb-10">
+        <h3 class="text-xs font-bold uppercase text-slate-400 tracking-wider mb-3">Product Context Walkthroughs</h3>
+        <div class="flex gap-4 overflow-x-auto pb-4 snap-x">
+            {% for shot in app.screenshots.all %}
+            <div class="snap-start shrink-0 w-72 bg-white border border-slate-200 rounded-lg overflow-hidden p-1 shadow-xs">
+                <img src="{{ shot.image.url }}" alt="{{ shot.caption }}" class="w-full h-44 object-cover rounded-md">
+                {% if shot.caption %}
+                <p class="text-xs text-slate-500 mt-2 px-1 italic">{{ shot.caption }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Expanded Body Specifications Copy -->
+    <div class="grid gap-8 md:grid-cols-3">
+        <div class="md:col-span-2 space-y-6">
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-2xs">
+                <h2 class="text-md font-bold text-slate-900 border-b border-slate-100 pb-2 mb-3">System Specifications & Overview</h2>
+                <div class="text-slate-700 text-sm whitespace-pre-line leading-relaxed">
+                    {{ app.full_description }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Actions Lateral Columns -->
+        <div class="space-y-4">
+            {% if app.demo_link %}
+            <a href="{{ app.demo_link }}" target="_blank" rel="noopener noreferrer" 
+               class="block w-full text-center bg-indigo-600 text-white font-medium text-sm py-3 px-4 rounded-lg hover:bg-indigo-700 transition shadow-xs">
+                Launch Live Interface Demo
+            </a>
+            {% endif %}
+            <a href="{% url 'apps:contact' %}?app={{ app.slug }}" 
+               class="block w-full text-center bg-white border border-slate-200 text-slate-700 font-medium text-sm py-3 px-4 rounded-lg hover:bg-slate-50 transition">
+                Request Deployment Setup
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

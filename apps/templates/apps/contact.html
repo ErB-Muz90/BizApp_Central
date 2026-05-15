@@ -1,0 +1,34 @@
+{% extends 'apps/base.html' %}
+
+{% block title %}Contact Integrations Desk - BizApp Central{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto px-4 py-16">
+    <div class="bg-white border border-slate-200 rounded-2xl p-8 shadow-xs">
+        <div class="text-center mb-8">
+            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Connect with Our Desk</h1>
+            <p class="text-sm text-slate-500 mt-1">Have technical execution adjustments or integration alignment queries?</p>
+        </div>
+
+        <!-- 9. Form Submission Pipeline Structure -->
+        <form method="POST" class="space-y-5">
+            {% csrf_types %}
+            {% csrf_token %}
+            
+            {% for field in form %}
+            <div class="space-y-1">
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <p class="text-xs text-rose-600 mt-0.5">{{ field.errors.as_text }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="w-full bg-slate-900 text-white font-medium text-sm py-3 px-4 rounded-lg hover:bg-slate-800 transition mt-2">
+                Dispatch Request Message
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'apps/base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-linear-to-b from-indigo-50 to-transparent py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight max-w-2xl mx-auto leading-tight">
+            Empower Your Business with Plug-and-Play Apps
+        </h1>
+        <p class="mt-4 text-lg text-slate-600 max-w-xl mx-auto">
+            Discover lightweight digital menu platforms, inventory configurations, and utility applications engineered to streamline local workflows.
+        </p>
+        <div class="mt-8">
+            <a href="{% url 'apps:app_list' %}" class="inline-block bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium shadow-md hover:bg-indigo-700 transition">
+                Explore Marketplace
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Apps Grid Grid -->
+<section class="max-w-6xl mx-auto px-4 py-12">
+    <div class="flex items-center justify-between mb-8 border-b border-slate-200 pb-4">
+        <h2 class="text-2xl font-bold text-slate-900">Featured Toolkits</h2>
+        <a href="{% url 'apps:app_list' %}" class="text-sm font-semibold text-indigo-600 hover:underline">View All &rarr;</a>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {% for app in featured_apps %}
+        <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+            <div>
+                <div class="flex justify-between items-start">
+                    <span class="text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-sm mb-3 inline-block">
+                        {{ app.category.name }}
+                    </span>
+                    <span class="text-sm font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded-sm">
+                        {{ app.price_kes }} KES/mo
+                    </span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mt-1">{{ app.name }}</h3>
+                <p class="text-slate-600 text-sm mt-2 line-clamp-3">{{ app.short_description }}</p>
+            </div>
+            
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-xs text-slate-400">By {{ app.vendor_name }}</span>
+                <a href="{% url 'apps:app_detail' app.slug %}" class="text-sm font-medium text-indigo-600 hover:text-indigo-800 transition">
+                    View Details
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-full py-12 text-center text-slate-400 text-sm">
+            No items have been assigned a featured status flag yet. Stay tuned.
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
